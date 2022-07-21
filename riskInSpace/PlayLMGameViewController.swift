@@ -21,11 +21,11 @@ class PlayLMGameViewController: UIViewController {
         super.viewDidLoad()
         addChildVCs()
         
-        NotificationCenter.default.addObserver(self, selector: #selector(currentPlayerAttack), name: Notification.Name("currentPlayerAttack"), object: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(currentPlayerAttack), name: .currentPlayerAttack, object: nil)
      
-        NotificationCenter.default.addObserver(self, selector: #selector(planetToBeAttackingFromSelected), name: Notification.Name("planetToBeAttackingFromSelected"), object: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(planetToBeAttackingFromSelected), name: .planetToBeAttackingFromSelected, object: nil)
 
-        NotificationCenter.default.addObserver(self, selector: #selector(planetGettingAttackedSelected), name: Notification.Name("planetGettingAttackedSelected"), object: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(planetGettingAttackedSelected), name: .planetGettingAttackedSelected, object: nil)
 
 
     }

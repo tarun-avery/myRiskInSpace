@@ -76,10 +76,22 @@ class GameInteractionViewController: UIViewController {
         view.addSubview(finishTurnButton)
         view.addSubview(attackButton)
         view.addSubview(moveButton)
-        NotificationCenter.default.addObserver(self, selector: #selector(attackPlanetSelected), name: Notification.Name("planetToBeAttackingFromSelected"), object: nil)
-        NotificationCenter.default.addObserver(self, selector: #selector(planetToBeAttackedSelected), name: Notification.Name("planetGettingAttackedSelected"), object: nil)
-        NotificationCenter.default.addObserver(self, selector: #selector(fightCompleted), name: Notification.Name("fightCompleted"), object: nil)
-        NotificationCenter.default.addObserver(self, selector: #selector(gameComplete), name: Notification.Name("gameComplete"), object: nil)
+        NotificationCenter.default.addObserver(self,
+                                               selector: #selector(attackPlanetSelected),
+                                               name: .planetToBeAttackingFromSelected,
+                                               object: nil)
+        NotificationCenter.default.addObserver(self,
+                                               selector: #selector(planetToBeAttackedSelected),
+                                               name:.planetGettingAttackedSelected,
+                                               object: nil)
+        NotificationCenter.default.addObserver(self,
+                                               selector: #selector(fightCompleted),
+                                               name: .fightCompleted,
+                                               object: nil)
+        NotificationCenter.default.addObserver(self,
+                                               selector: #selector(gameComplete),
+                                               name: .gameComplete,
+                                               object: nil)
 
 
     }
@@ -97,15 +109,11 @@ class GameInteractionViewController: UIViewController {
         playerTurnLabel.text = "\(gameState.players[gameState.currentPlayer].name)'s turn"    }
     
     @objc func planetToBeAttackedSelected(_ notification: Notification) {
-        let planetIndex = notification.userInfo!["planetAttackedToIndex"] as! Int
-        print("attackPlanetSelected \(planetIndex)")
         playerTurnLabel.text = "\(gameState.players[gameState.currentPlayer].name): Attacking..."
         gameState.gameStage = GameStage.playerChooseAction
     }
     
     @objc func attackPlanetSelected(_ notification: Notification) {
-        let planetIndex = notification.userInfo!["planetAttackFromIndex"] as! Int
-        print("attackPlanetSelected \(planetIndex)")
         playerTurnLabel.text = "\(gameState.players[gameState.currentPlayer].name): Select planet to attack"
     }
     
@@ -119,8 +127,7 @@ class GameInteractionViewController: UIViewController {
     }
     
     @objc func attackButtonTap() {
-        print("attack button tap")
-        NotificationCenter.default.post(name: NSNotification.Name("currentPlayerAttack"), object: nil)
+        NotificationCenter.default.post(name: .currentPlayerAttack, object: nil)
         moveButton.isHidden = true
         attackButton.isHidden = true
         finishTurnButton.isHidden = true
@@ -131,6 +138,7 @@ class GameInteractionViewController: UIViewController {
     
     @objc func moveButtonTap() {
         print("Move button tap")
+//      No FUNCTION YET
     }
     
     override func viewDidLayoutSubviews() {
@@ -152,7 +160,6 @@ class GameInteractionViewController: UIViewController {
                                         width: view.frame.size.width - 680,
                                         height: 50)
     }
-    
     
     
 }

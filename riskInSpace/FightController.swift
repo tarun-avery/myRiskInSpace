@@ -20,42 +20,27 @@ class FightController {
     
     
     func planetToBeAttackingFromSelected(_ notification: Notification){
-        print("planetToBeAttackingFromSelected")
-        
         planetAttackedFromIndex = (notification.userInfo!["planetAttackFromIndex"] as! Int)
         
     }
     
     func planetGettingAttackedSelected(_ notification: Notification){
-        print("planetGettingAttackedSelected")
-        
         planetAttackedToIndex = (notification.userInfo!["planetAttackedToIndex"] as! Int)
         executeFight()
         
     }
     
     func executeFight() {
-        print("\(planetAttackedFromIndex!) is attacking \(planetAttackedToIndex!)")
-        
         let planetAttackFrom = gameState.planets[planetAttackedFromIndex!]
-        var planetAttackTo = gameState.planets[planetAttackedToIndex!]
         
         gameState.planets[planetAttackedFromIndex!].numberOfShips = planetAttackFrom.numberOfShips - 1
         gameState.planets[planetAttackedToIndex!].ownerPlayer = gameState.currentPlayer
         gameState.planets[planetAttackedToIndex!].numberOfShips = 1
         
-        print("attack finished \(gameState.currentPlayer) won")
-        
-        
-        print("\(planetAttackFrom.numberOfShips) is attacking \(planetAttackTo.numberOfShips)")
-        
-        
         if(gameComplete()) {
-            notificationCenter.post(name: NSNotification.Name("gameComplete"),
-                                    object: nil)
+            notificationCenter.post(name: .gameComplete, object: nil)
         } else {
-            notificationCenter.post(name: NSNotification.Name("fightCompleted"),
-                                    object: nil)
+            notificationCenter.post(name: .fightCompleted, object: nil)
         }
         
         

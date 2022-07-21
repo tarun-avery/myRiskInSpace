@@ -12,7 +12,7 @@ class LocalMultiplayerViewController: UIViewController {
     var gameState: GameState
     private var planets: [UIImageView] = []
     private var planetLabels: [UILabel] = []
-
+    
     init(gameState: inout GameState) {
         self.gameState = gameState
         super.init(nibName: nil, bundle: nil)
@@ -31,20 +31,20 @@ class LocalMultiplayerViewController: UIViewController {
         
         NotificationCenter.default.addObserver(self,
                                                selector: #selector(currentPlayerAttack),
-                                               name: Notification.Name("currentPlayerAttack"),
+                                               name: .currentPlayerAttack,
                                                object: nil)
         
         NotificationCenter.default.addObserver(self,
                                                selector: #selector(fightCompleted),
-                                               name: Notification.Name("fightCompleted"),
+                                               name: .fightCompleted,
                                                object: nil)
-
+        
         NotificationCenter.default.addObserver(self,
                                                selector: #selector(gameComplete),
-                                               name: Notification.Name("gameComplete"),
+                                               name: .gameComplete,
                                                object: nil)
-
-
+        
+        
     }
     
     @objc func currentPlayerAttack() {
@@ -65,9 +65,9 @@ class LocalMultiplayerViewController: UIViewController {
             let owningPlayer = gameState.players[planetState.ownerPlayer]
             
             let planetLabel = createPlanetLabel(planets[planetStateIndex], backgroundColor: owningPlayer.colour)
-
+            
             planetLabels.append(planetLabel)
-
+            
         }
     }
     
@@ -104,24 +104,22 @@ class LocalMultiplayerViewController: UIViewController {
             
         }
     }
-
+    
     
     // observer shopuld call this on fightCompleted
-
+    
     @objc func gameComplete() {
         fightCompleted()
     }
-
+    
     @objc func fightCompleted() {
         for (planetIndex, planetLabel) in planetLabels.enumerated(){
-            print("\(planetIndex) updating ships to \(gameState.planets[planetIndex].numberOfShips)")
-
             let planet = gameState.planets[planetIndex]
             planetLabel.text = "\(planet.numberOfShips)"
             planetLabel.backgroundColor = gameState.players[planet.ownerPlayer].colour
             
         }
-
+        
     }
     
     @objc func imageTapped(tapGestureRecognizer: UITapGestureRecognizer) {
@@ -129,15 +127,10 @@ class LocalMultiplayerViewController: UIViewController {
         let tappedPlanetIndex = tappedImage.tag
         
         
-        //        todo how do we know that we're attacking
-        
-        NSLog("you selected planet %d", tappedImage.tag)
-        
         if(gameState.gameStage == .playerAttackingChoosingPlanetToAttackFrom) {
             if (gameState.currentPlayer == gameState.planets[tappedPlanetIndex].ownerPlayer) {
                 let planetAttackingFromState = ["planetAttackFromIndex": tappedImage.tag]
-                NSLog("you selected planet %d that you own", tappedImage.tag)
-                NotificationCenter.default.post(name: NSNotification.Name("planetToBeAttackingFromSelected"),
+                NotificationCenter.default.post(name: .planetToBeAttackingFromSelected,
                                                 object: nil,
                                                 userInfo: planetAttackingFromState)
                 
@@ -153,23 +146,18 @@ class LocalMultiplayerViewController: UIViewController {
                     
                 }
                 
-//                gameState.gameStage =
+                //                gameState.gameStage =
             } else if(gameState.gameStage == .playerAttackingChoosingPlanetToAttackFrom) {
                 let planetAttackedToState = ["planetAttackedToIndex": tappedImage.tag]
-                NSLog("you selected the planet %d you want to attack", tappedImage.tag)
-                NotificationCenter.default.post(name: NSNotification.Name("planetGettingAttackedSelected"),
+                NotificationCenter.default.post(name: .planetGettingAttackedSelected,
                                                 object: nil,
                                                 userInfo: planetAttackedToState)
                 
-                for (planetIndex, planetState) in gameState.planets.enumerated(){
-                        planets[planetIndex].layer.borderColor = UIColor.white.cgColor
-                        planets[planetIndex].layer.borderWidth = 5
-                    }
-        
-
-        }
-
-        
+                for planetIndex in 0...planets.count - 1 {
+                    planets[planetIndex].layer.borderColor = UIColor.white.cgColor
+                    planets[planetIndex].layer.borderWidth = 5
+                }
+            }
         }
     }
     
