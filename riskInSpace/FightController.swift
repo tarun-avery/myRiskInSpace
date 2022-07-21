@@ -42,8 +42,6 @@ class FightController {
         } else {
             notificationCenter.post(name: .fightCompleted, object: nil)
         }
-        
-        
     }
 
 

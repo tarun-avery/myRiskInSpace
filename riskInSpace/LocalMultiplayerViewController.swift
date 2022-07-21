@@ -117,19 +117,16 @@ class LocalMultiplayerViewController: UIViewController {
             let planet = gameState.planets[planetIndex]
             planetLabel.text = "\(planet.numberOfShips)"
             planetLabel.backgroundColor = gameState.players[planet.ownerPlayer].colour
-            
         }
-        
     }
     
     @objc func imageTapped(tapGestureRecognizer: UITapGestureRecognizer) {
         let tappedImage = tapGestureRecognizer.view as! UIImageView
         let tappedPlanetIndex = tappedImage.tag
         
-        
         if(gameState.gameStage == .playerAttackingChoosingPlanetToAttackFrom) {
             if (gameState.currentPlayer == gameState.planets[tappedPlanetIndex].ownerPlayer) {
-                let planetAttackingFromState = ["planetAttackFromIndex": tappedImage.tag]
+                let planetAttackingFromState = ["planetAttackFromIndex": tappedPlanetIndex]
                 NotificationCenter.default.post(name: .planetToBeAttackingFromSelected,
                                                 object: nil,
                                                 userInfo: planetAttackingFromState)
@@ -143,12 +140,9 @@ class LocalMultiplayerViewController: UIViewController {
                         planets[planetIndex].layer.borderColor = UIColor.green.cgColor
                         planets[planetIndex].layer.borderWidth = 15
                     }
-                    
                 }
-                
-                //                gameState.gameStage =
             } else if(gameState.gameStage == .playerAttackingChoosingPlanetToAttackFrom) {
-                let planetAttackedToState = ["planetAttackedToIndex": tappedImage.tag]
+                let planetAttackedToState = ["planetAttackedToIndex": tappedPlanetIndex]
                 NotificationCenter.default.post(name: .planetGettingAttackedSelected,
                                                 object: nil,
                                                 userInfo: planetAttackedToState)

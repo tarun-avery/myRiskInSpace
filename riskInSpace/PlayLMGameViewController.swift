@@ -94,9 +94,7 @@ class GameState {
                     PlanetState(ownerPlayer: 0, numberOfShips: 3),
                     PlanetState(ownerPlayer: 1, numberOfShips: 3),
                     PlanetState(ownerPlayer: 0, numberOfShips: 3),
-                    PlanetState(ownerPlayer: 1, numberOfShips: 3)
-                ]
+                    PlanetState(ownerPlayer: 1, numberOfShips: 3)]
     
     var gameStage: GameStage = .playerChooseAction
-    
 }
