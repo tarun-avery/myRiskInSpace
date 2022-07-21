@@ -10,25 +10,35 @@ import UIKit
 class PlayLMGameViewController: UIViewController {
     
 
-    var gameState = GameState(
-        players: [
-            Player(name: "Player 1", colour: .orange),
-            Player(name: "Player 2", colour: .blue)],
-        currentPlayer: 0,
-        planets: [
-            PlanetState(ownerPlayer: 0, numberOfShips: 3),
-            PlanetState(ownerPlayer: 1, numberOfShips: 3),
-            PlanetState(ownerPlayer: 0, numberOfShips: 3),
-            PlanetState(ownerPlayer: 1, numberOfShips: 3)
-        ]
-    )
+    var gameState = GameState()
+    
 
-    private lazy var localMultiplayerVC = localMultiplayer(gameState: gameState)
-    private lazy var gameInteractionVC = GameInteractionViewController(gameState: gameState)
-
+    private lazy var localMultiplayerVC = LocalMultiplayerViewController(gameState: &gameState)
+    private lazy var gameInteractionVC = GameInteractionViewController(gameState: &gameState)
+    private lazy var flightController = FightController(gameState: &gameState, notificationCenter: NotificationCenter.default)
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         addChildVCs()
+        
+        NotificationCenter.default.addObserver(self, selector: #selector(currentPlayerAttack), name: Notification.Name("currentPlayerAttack"), object: nil)
+     
+        NotificationCenter.default.addObserver(self, selector: #selector(planetToBeAttackingFromSelected), name: Notification.Name("planetToBeAttackingFromSelected"), object: nil)
+
+        NotificationCenter.default.addObserver(self, selector: #selector(planetGettingAttackedSelected), name: Notification.Name("planetGettingAttackedSelected"), object: nil)
+
+
+    }
+    @objc func planetToBeAttackingFromSelected(_ notification: Notification){
+        flightController.planetToBeAttackingFromSelected(notification)
+    }
+    
+    @objc func planetGettingAttackedSelected(_ notification: Notification){
+        flightController.planetGettingAttackedSelected(notification)
+    }
+    
+    @objc func currentPlayerAttack(){
+        flightController.currentPlayerAttack()
     }
     
     override func viewDidLayoutSubviews() {
@@ -58,6 +68,11 @@ class PlayLMGameViewController: UIViewController {
     }
 }
 
+enum GameStage {
+    case playerChooseAction
+    case playerAttackingChoosingPlanetToAttackFrom
+    case playerAttackingChoosingPlanetToAttack
+}
 
 struct Player {
     var name: String
@@ -69,9 +84,19 @@ struct PlanetState {
     var numberOfShips: Int
 }
 
-struct GameState {
-    var players: [Player]
-    var currentPlayer: Int
+class GameState {
+    var players: [Player] = [
+                    Player(name: "Player 1", colour: .orange),
+                    Player(name: "Player 2", colour: .blue)]
+    var currentPlayer: Int = 0
     
-    var planets: [PlanetState]
+    var planets: [PlanetState] = [
+                    PlanetState(ownerPlayer: 0, numberOfShips: 3),
+                    PlanetState(ownerPlayer: 1, numberOfShips: 3),
+                    PlanetState(ownerPlayer: 0, numberOfShips: 3),
+                    PlanetState(ownerPlayer: 1, numberOfShips: 3)
+                ]
+    
+    var gameStage: GameStage = .playerChooseAction
+    
 }

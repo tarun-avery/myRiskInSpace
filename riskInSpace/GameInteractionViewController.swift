@@ -48,7 +48,7 @@ class GameInteractionViewController: UIViewController {
         return playerTurnLabel
     }()
     
-    init(gameState: GameState) {
+    init(gameState: inout GameState) {
         self.gameState = gameState
         super.init(nibName: nil, bundle: nil)
     }
@@ -58,7 +58,7 @@ class GameInteractionViewController: UIViewController {
     }
     
     override func loadView() {
-        
+
         view = UIView()
         view.backgroundColor = .darkGray
         
@@ -76,12 +76,62 @@ class GameInteractionViewController: UIViewController {
         view.addSubview(finishTurnButton)
         view.addSubview(attackButton)
         view.addSubview(moveButton)
-        
+        NotificationCenter.default.addObserver(self, selector: #selector(attackPlanetSelected), name: Notification.Name("planetToBeAttackingFromSelected"), object: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(planetToBeAttackedSelected), name: Notification.Name("planetGettingAttackedSelected"), object: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(fightCompleted), name: Notification.Name("fightCompleted"), object: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(gameComplete), name: Notification.Name("gameComplete"), object: nil)
+
+
     }
     
+    @objc func gameComplete() {
+        moveButton.isHidden = true
+        attackButton.isHidden = true
+        finishTurnButton.isHidden = true
+        playerTurnLabel.text = "\(gameState.players[gameState.currentPlayer].name) WINS!"    }
     
+    @objc func fightCompleted() {
+        moveButton.isHidden = false
+        attackButton.isHidden = false
+        finishTurnButton.isHidden = false
+        playerTurnLabel.text = "\(gameState.players[gameState.currentPlayer].name)'s turn"    }
     
+    @objc func planetToBeAttackedSelected(_ notification: Notification) {
+        let planetIndex = notification.userInfo!["planetAttackedToIndex"] as! Int
+        print("attackPlanetSelected \(planetIndex)")
+        playerTurnLabel.text = "\(gameState.players[gameState.currentPlayer].name): Attacking..."
+        gameState.gameStage = GameStage.playerChooseAction
+    }
     
+    @objc func attackPlanetSelected(_ notification: Notification) {
+        let planetIndex = notification.userInfo!["planetAttackFromIndex"] as! Int
+        print("attackPlanetSelected \(planetIndex)")
+        playerTurnLabel.text = "\(gameState.players[gameState.currentPlayer].name): Select planet to attack"
+    }
+    
+    @objc func finishTurnButtonTap() {
+        gameState.currentPlayer = gameState.currentPlayer + 1
+        if(gameState.currentPlayer >= gameState.players.count) {
+            gameState.currentPlayer = 0
+        }
+        
+        playerTurnLabel.text = "\(gameState.players[gameState.currentPlayer].name)'s turn"
+    }
+    
+    @objc func attackButtonTap() {
+        print("attack button tap")
+        NotificationCenter.default.post(name: NSNotification.Name("currentPlayerAttack"), object: nil)
+        moveButton.isHidden = true
+        attackButton.isHidden = true
+        finishTurnButton.isHidden = true
+        playerTurnLabel.text = "\(gameState.players[gameState.currentPlayer].name): Select planet to attack from"
+        gameState.gameStage = GameStage.playerAttackingChoosingPlanetToAttackFrom
+
+    }
+    
+    @objc func moveButtonTap() {
+        print("Move button tap")
+    }
     
     override func viewDidLayoutSubviews() {
         super.viewDidLayoutSubviews()
@@ -103,27 +153,7 @@ class GameInteractionViewController: UIViewController {
                                         height: 50)
     }
     
-    @objc func finishTurnButtonTap() {
-        gameState.currentPlayer = gameState.currentPlayer + 1
-        if(gameState.currentPlayer >= gameState.players.count) {
-            gameState.currentPlayer = 0
-        }
-        
-        playerTurnLabel.text = "\(gameState.players[gameState.currentPlayer].name)'s turn"
-    }
     
-    @objc func attackButtonTap() {
-        print("attack button tap")
-        NotificationCenter.default.post(name: NSNotification.Name("currentPlayerAttack"), object: nil)
-        moveButton.isHidden = true
-        attackButton.isHidden = true
-        finishTurnButton.isHidden = true
-        playerTurnLabel.text = "\(gameState.players[gameState.currentPlayer].name): Select planet to attack from"
-    }
-    
-    @objc func moveButtonTap() {
-        print("Move button tap")
-    }
     
 }
 

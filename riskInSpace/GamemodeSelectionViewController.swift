@@ -7,7 +7,7 @@
 
 import UIKit
 
-class gamemodeSelection: UIViewController {
+class GamemodeSelectionViewController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()

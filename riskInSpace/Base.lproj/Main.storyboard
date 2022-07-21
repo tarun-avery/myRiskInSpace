@@ -11,7 +11,7 @@
         <!--Main Menu-->
         <scene sceneID="tne-QT-ifu">
             <objects>
-                <viewController id="BYZ-38-t0r" customClass="newGame" customModule="riskInSpace" customModuleProvider="target" sceneMemberID="viewController">
+                <viewController id="BYZ-38-t0r" customClass="NewGameViewController" customModule="riskInSpace" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="8bC-Xf-vdC">
                         <rect key="frame" x="0.0" y="0.0" width="704" height="995.5"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -68,16 +68,16 @@
             </objects>
             <point key="canvasLocation" x="398" y="65"/>
         </scene>
-        <!--Gamemode Selection-->
+        <!--Gamemode Selection View Controller-->
         <scene sceneID="lzg-BL-BQh">
             <objects>
-                <viewController id="mfv-MX-bQO" customClass="gamemodeSelection" customModule="riskInSpace" customModuleProvider="target" sceneMemberID="viewController">
+                <viewController id="mfv-MX-bQO" customClass="GamemodeSelectionViewController" customModule="riskInSpace" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="fEZ-h8-iSH">
-                        <rect key="frame" x="0.0" y="0.0" width="704" height="995.5"/>
+                        <rect key="frame" x="0.0" y="0.0" width="834" height="1194"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
-                            <button opaque="NO" contentMode="scaleToFill" misplaced="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Ptm-LP-8wY">
-                                <rect key="frame" x="219" y="435" width="266" height="47.5"/>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Ptm-LP-8wY">
+                                <rect key="frame" x="219" y="437.5" width="266" height="32"/>
                                 <color key="backgroundColor" systemColor="systemPurpleColor"/>
                                 <color key="tintColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <state key="normal" title="Button"/>
@@ -88,8 +88,8 @@
                                     <segue destination="hup-XT-67Q" kind="show" id="lWD-cH-Cdc"/>
                                 </connections>
                             </button>
-                            <button opaque="NO" contentMode="scaleToFill" misplaced="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="DZP-bi-XdB">
-                                <rect key="frame" x="248" y="379" width="208" height="47.5"/>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="DZP-bi-XdB">
+                                <rect key="frame" x="248" y="380" width="208" height="47.5"/>
                                 <color key="backgroundColor" systemColor="systemPurpleColor"/>
                                 <color key="tintColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <state key="normal" title="Button"/>
@@ -100,8 +100,8 @@
                                     <segue destination="jem-7l-Z7e" kind="show" id="wfS-HJ-dt6"/>
                                 </connections>
                             </button>
-                            <button opaque="NO" contentMode="scaleToFill" misplaced="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="aOW-Ib-Vdu">
-                                <rect key="frame" x="209" y="490" width="287" height="47.5"/>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="aOW-Ib-Vdu">
+                                <rect key="frame" x="208.5" y="479.5" width="287" height="36.5"/>
                                 <color key="backgroundColor" systemColor="systemPurpleColor"/>
                                 <rect key="contentStretch" x="1" y="0.0" width="1" height="1"/>
                                 <color key="tintColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
@@ -125,6 +125,7 @@
                             <constraint firstItem="Ptm-LP-8wY" firstAttribute="centerY" secondItem="fEZ-h8-iSH" secondAttribute="centerY" constant="-52" id="Ant-fi-AvS"/>
                             <constraint firstItem="DZP-bi-XdB" firstAttribute="centerY" secondItem="fEZ-h8-iSH" secondAttribute="centerY" constant="-89.25" id="EQO-wT-6Io"/>
                             <constraint firstItem="Ptm-LP-8wY" firstAttribute="centerY" secondItem="fEZ-h8-iSH" secondAttribute="centerY" constant="-72.75" id="FHv-DM-K74"/>
+                            <constraint firstItem="aOW-Ib-Vdu" firstAttribute="top" secondItem="Ptm-LP-8wY" secondAttribute="bottom" constant="10" id="JGo-Gx-zG8"/>
                             <constraint firstItem="aOW-Ib-Vdu" firstAttribute="centerX" secondItem="fEZ-h8-iSH" secondAttribute="centerX" id="ON7-Dj-QJC"/>
                             <constraint firstItem="DZP-bi-XdB" firstAttribute="centerY" secondItem="fEZ-h8-iSH" secondAttribute="centerY" constant="-108" id="PmG-PF-J28"/>
                             <constraint firstItem="aOW-Ib-Vdu" firstAttribute="centerY" secondItem="fEZ-h8-iSH" secondAttribute="centerY" id="TNI-38-NDs"/>
@@ -133,6 +134,8 @@
                             <constraint firstItem="Ptm-LP-8wY" firstAttribute="centerX" secondItem="fEZ-h8-iSH" secondAttribute="centerX" id="ZwE-27-AXY"/>
                             <constraint firstItem="Ptm-LP-8wY" firstAttribute="centerY" secondItem="fEZ-h8-iSH" secondAttribute="centerY" constant="-44.25" id="aLu-vL-WbJ"/>
                             <constraint firstItem="aOW-Ib-Vdu" firstAttribute="centerX" secondItem="fEZ-h8-iSH" secondAttribute="centerX" id="cZk-L7-6Y5"/>
+                            <constraint firstItem="Ptm-LP-8wY" firstAttribute="top" secondItem="DZP-bi-XdB" secondAttribute="bottom" constant="10" id="duA-fO-Oty"/>
+                            <constraint firstItem="Ptm-LP-8wY" firstAttribute="top" secondItem="DZP-bi-XdB" secondAttribute="bottom" constant="10" id="h7l-I2-XDe"/>
                             <constraint firstItem="aOW-Ib-Vdu" firstAttribute="centerX" secondItem="fEZ-h8-iSH" secondAttribute="centerX" id="hmU-fd-Hzs"/>
                             <constraint firstItem="Ptm-LP-8wY" firstAttribute="centerX" secondItem="fEZ-h8-iSH" secondAttribute="centerX" id="jWp-l4-md7"/>
                             <constraint firstItem="aOW-Ib-Vdu" firstAttribute="centerY" secondItem="fEZ-h8-iSH" secondAttribute="centerY" constant="25" id="rOD-8b-TA7"/>
@@ -183,10 +186,10 @@
             </objects>
             <point key="canvasLocation" x="2534.5323741007196" y="446.73366834170855"/>
         </scene>
-        <!--Single Player-->
+        <!--Single Player View Controller-->
         <scene sceneID="M9H-qP-g00">
             <objects>
-                <viewController id="jem-7l-Z7e" customClass="singlePlayer" customModule="riskInSpace" customModuleProvider="target" sceneMemberID="viewController">
+                <viewController id="jem-7l-Z7e" customClass="SinglePlayerViewController" customModule="riskInSpace" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="Exo-uc-i8B">
                         <rect key="frame" x="0.0" y="0.0" width="704" height="995.5"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>

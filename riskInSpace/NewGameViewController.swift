@@ -7,7 +7,7 @@
 
 import UIKit
 
-class newGame: UIViewController {
+class NewGameViewController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
