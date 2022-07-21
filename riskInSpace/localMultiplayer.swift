@@ -9,27 +9,50 @@ import UIKit
 
 class localMultiplayer: UIViewController {
     
+    var gameState: GameState
+    private var planets: [UIImageView] = []
+    
+    init(gameState: GameState) {
+        self.gameState = gameState
+        super.init(nibName: nil, bundle: nil)
+    }
+    
+    required init?(coder: NSCoder) {
+        fatalError("init(coder:) has not been implemented")
+    }
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         
-        let planets = createPlanets()
-
-        assigningSpaceships(planets)
+        createPlanets()
+        
+        assigningSpaceships()
+        
+        NotificationCenter.default.addObserver(self, selector: #selector(currentPlayerAttack), name: Notification.Name("currentPlayerAttack"), object: nil)
         
     }
     
-    fileprivate func assigningSpaceships(_ planets: [UIImageView]) {
-        for (planetIndex, planet) in planets.enumerated(){
-            if (planetIndex % 2 == 0) {
-                createPlanetLabel(planet, backgroundColor: .orange)
-            }else{
-                createPlanetLabel(planet, backgroundColor: .blue)
-                
+    @objc func currentPlayerAttack() {
+        for (planetIndex, planetState) in gameState.planets.enumerated(){
+            let owningPlayer = gameState.players[planetState.ownerPlayer]
+            if (gameState.currentPlayer == planetState.ownerPlayer) {
+                planets[planetIndex].layer.borderColor = UIColor.green.cgColor
+                planets[planetIndex].layer.borderWidth = 15
+            }else {
+                planets[planetIndex].layer.borderColor = UIColor.red.cgColor
+                planets[planetIndex].layer.borderWidth = 15
             }
+            
         }
     }
     
-
+    fileprivate func assigningSpaceships() {
+        for (planetStateIndex, planetState) in gameState.planets.enumerated(){
+            let owningPlayer = gameState.players[planetState.ownerPlayer]
+            
+            createPlanetLabel(planets[planetStateIndex], backgroundColor: owningPlayer.colour)
+        }
+    }
     
     fileprivate func createPlanetLabel(_ planet: UIImageView, backgroundColor: UIColor) {
         let height = 50.0
@@ -40,7 +63,6 @@ class localMultiplayer: UIViewController {
         planetLabel.backgroundColor = backgroundColor
         planetLabel.textColor = .white
         planetLabel.font = planetLabel.font.withSize(50)
-        //        planetLabel.layer.cornerRadius = planetLabel.frame.size.width / 2
         planetLabel.textAlignment = .center
         planetLabel.layer.borderWidth = 5
         planetLabel.layer.borderColor = UIColor.white.cgColor
@@ -49,13 +71,12 @@ class localMultiplayer: UIViewController {
     
     
     
-    fileprivate func createPlanets() -> Array<UIImageView> {
-        var planets: [UIImageView] = []
+    fileprivate func createPlanets() {
         
-        planets.append(createPlanet(x: 90, y: 200, diameter: 330, imageName: "sun"))
-        planets.append(createPlanet(x: 530, y: 390, diameter: 200, imageName: "moon"))
-        planets.append(createPlanet(x: 100, y: 690, diameter: 200, imageName: "navyClouds"))
-        planets.append(createPlanet(x: 410, y: 740, diameter: 400, imageName: "neptune"))
+        planets.append(createPlanet(x: 100, y: 40, diameter: 330, imageName: "sun"))
+        planets.append(createPlanet(x: 560, y: 70, diameter: 200, imageName: "moon"))
+        planets.append(createPlanet(x: 40, y: 430, diameter: 280, imageName: "navyClouds"))
+        planets.append(createPlanet(x: 460, y: 350, diameter: 340, imageName: "neptune"))
         
         for planet in planets{
             let tapGestureRecognizer = UITapGestureRecognizer(target: self, action: #selector(imageTapped(tapGestureRecognizer:)))
@@ -63,7 +84,6 @@ class localMultiplayer: UIViewController {
             planet.addGestureRecognizer(tapGestureRecognizer)
             
         }
-        return planets
     }
     
     

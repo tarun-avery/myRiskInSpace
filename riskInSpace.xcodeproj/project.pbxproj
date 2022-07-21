@@ -11,6 +11,8 @@
 		FAA330E22886A32E00B2EA7C /* newGame.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAA330E12886A32E00B2EA7C /* newGame.swift */; };
 		FAA330E42886A34B00B2EA7C /* singlePlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAA330E32886A34B00B2EA7C /* singlePlayer.swift */; };
 		FAA330E62886A36F00B2EA7C /* localMultiplayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAA330E52886A36F00B2EA7C /* localMultiplayer.swift */; };
+		FAA331282887EF7E00B2EA7C /* PlayLMGameViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAA331272887EF7E00B2EA7C /* PlayLMGameViewController.swift */; };
+		FAA3312A2887F03D00B2EA7C /* GameInteractionViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAA331292887F03D00B2EA7C /* GameInteractionViewController.swift */; };
 		FADB3FF328859C9400AFD2C7 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = FADB3FF228859C9400AFD2C7 /* AppDelegate.swift */; };
 		FADB3FF528859C9400AFD2C7 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = FADB3FF428859C9400AFD2C7 /* SceneDelegate.swift */; };
 		FADB3FF728859C9400AFD2C7 /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FADB3FF628859C9400AFD2C7 /* ViewController.swift */; };
@@ -44,6 +46,8 @@
 		FAA330E12886A32E00B2EA7C /* newGame.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = newGame.swift; sourceTree = "<group>"; };
 		FAA330E32886A34B00B2EA7C /* singlePlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = singlePlayer.swift; sourceTree = "<group>"; };
 		FAA330E52886A36F00B2EA7C /* localMultiplayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = localMultiplayer.swift; sourceTree = "<group>"; };
+		FAA331272887EF7E00B2EA7C /* PlayLMGameViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayLMGameViewController.swift; sourceTree = "<group>"; };
+		FAA331292887F03D00B2EA7C /* GameInteractionViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameInteractionViewController.swift; sourceTree = "<group>"; };
 		FADB3FEF28859C9400AFD2C7 /* riskInSpace.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = riskInSpace.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		FADB3FF228859C9400AFD2C7 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		FADB3FF428859C9400AFD2C7 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
@@ -118,6 +122,8 @@
 				FAA330E12886A32E00B2EA7C /* newGame.swift */,
 				FAA330E32886A34B00B2EA7C /* singlePlayer.swift */,
 				FAA330E52886A36F00B2EA7C /* localMultiplayer.swift */,
+				FAA331272887EF7E00B2EA7C /* PlayLMGameViewController.swift */,
+				FAA331292887F03D00B2EA7C /* GameInteractionViewController.swift */,
 			);
 			path = riskInSpace;
 			sourceTree = "<group>";
@@ -271,6 +277,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				FAA330E62886A36F00B2EA7C /* localMultiplayer.swift in Sources */,
+				FAA3312A2887F03D00B2EA7C /* GameInteractionViewController.swift in Sources */,
+				FAA331282887EF7E00B2EA7C /* PlayLMGameViewController.swift in Sources */,
 				FADB3FF728859C9400AFD2C7 /* ViewController.swift in Sources */,
 				FADB3FF328859C9400AFD2C7 /* AppDelegate.swift in Sources */,
 				FAA330E42886A34B00B2EA7C /* singlePlayer.swift in Sources */,
