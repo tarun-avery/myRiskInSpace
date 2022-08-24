@@ -48,6 +48,16 @@ class GameInteractionViewController: UIViewController {
         return playerTurnLabel
     }()
     
+    private let AssignShipLabel: UILabel = {
+        let AssignShipLabel = UILabel()
+        AssignShipLabel.text = "Number of ships remaining to assign..."
+        AssignShipLabel.backgroundColor = .black
+        AssignShipLabel.textColor = .systemTeal
+        AssignShipLabel.textAlignment = .center
+        AssignShipLabel.font = AssignShipLabel.font.withSize(30)
+        return AssignShipLabel
+    }()
+    
     init(gameState: inout GameState) {
         self.gameState = gameState
         super.init(nibName: nil, bundle: nil)
@@ -76,6 +86,7 @@ class GameInteractionViewController: UIViewController {
         view.addSubview(finishTurnButton)
         view.addSubview(attackButton)
         view.addSubview(moveButton)
+        view.addSubview(AssignShipLabel)
         NotificationCenter.default.addObserver(self,
                                                selector: #selector(attackPlanetSelected),
                                                name: .planetToBeAttackingFromSelected,
@@ -83,6 +94,11 @@ class GameInteractionViewController: UIViewController {
         NotificationCenter.default.addObserver(self,
                                                selector: #selector(planetToBeAttackedSelected),
                                                name:.planetGettingAttackedSelected,
+                                               object: nil)
+        // todo planet to be assigned selected
+        NotificationCenter.default.addObserver(self,
+                                               selector: #selector(startNextPlanetAssign),
+                                               name: .startNextPlanetAssign,
                                                object: nil)
         NotificationCenter.default.addObserver(self,
                                                selector: #selector(fightCompleted),
@@ -92,20 +108,50 @@ class GameInteractionViewController: UIViewController {
                                                selector: #selector(gameComplete),
                                                name: .gameComplete,
                                                object: nil)
+        NotificationCenter.default.addObserver(self,
+                                               selector: #selector(startPlayersTurn),
+                                               name: .startPlayersTurn,
+                                               object: nil)
 
-
+        // set the initial game view
+        moveButton.isHidden = true
+        attackButton.isHidden = true
+        finishTurnButton.isHidden = true
+        
     }
+    
+    @objc func startPlayersTurn () {
+        moveButton.isHidden = false
+        attackButton.isHidden = false
+        finishTurnButton.isHidden = false
+        AssignShipLabel.isHidden = true
+        playerTurnLabel.text = "\(gameState.players[gameState.currentPlayer].name)'s turn"
+    }
+
+    @objc func startNextPlanetAssign() {
+//        NotificationCenter.default.post(name: .planetAssigningShipSelected, object: nil)
+        moveButton.isHidden = true
+        attackButton.isHidden = true
+        finishTurnButton.isHidden = true
+        AssignShipLabel.isHidden = false
+        AssignShipLabel.text = "\(gameState.players[gameState.currentPlayer].name) has \(gameState.players[gameState.currentPlayer].unassignedShipCount) remaining ships to assign"
+        playerTurnLabel.text = "\(gameState.players[gameState.currentPlayer].name) assign ship "        
+    }
+
     
     @objc func gameComplete() {
         moveButton.isHidden = true
         attackButton.isHidden = true
         finishTurnButton.isHidden = true
-        playerTurnLabel.text = "\(gameState.players[gameState.currentPlayer].name) WINS!"    }
+        AssignShipLabel.isHidden = true
+        playerTurnLabel.text = "\(gameState.players[gameState.currentPlayer].name) WINS!"
+    }
     
     @objc func fightCompleted() {
         moveButton.isHidden = false
         attackButton.isHidden = false
         finishTurnButton.isHidden = false
+        AssignShipLabel.isHidden = true
         playerTurnLabel.text = "\(gameState.players[gameState.currentPlayer].name)'s turn"    }
     
     @objc func planetToBeAttackedSelected(_ notification: Notification) {
@@ -124,6 +170,7 @@ class GameInteractionViewController: UIViewController {
         }
         
         playerTurnLabel.text = "\(gameState.players[gameState.currentPlayer].name)'s turn"
+        
     }
     
     @objc func attackButtonTap() {
@@ -131,6 +178,7 @@ class GameInteractionViewController: UIViewController {
         moveButton.isHidden = true
         attackButton.isHidden = true
         finishTurnButton.isHidden = true
+        AssignShipLabel.isHidden = true
         playerTurnLabel.text = "\(gameState.players[gameState.currentPlayer].name): Select planet to attack from"
         gameState.gameStage = GameStage.playerAttackingChoosingPlanetToAttackFrom
 
@@ -159,6 +207,10 @@ class GameInteractionViewController: UIViewController {
                                         y: view.frame.size.height-70-view.safeAreaInsets.bottom,
                                         width: view.frame.size.width - 680,
                                         height: 50)
+        AssignShipLabel.frame = CGRect(x: 20,
+                                       y: view.frame.size.height-140-view.safeAreaInsets.bottom,
+                                       width: view.frame.size.width-40,
+                                       height: 50)
     }
     
     
