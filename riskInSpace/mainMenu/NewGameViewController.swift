@@ -1,5 +1,5 @@
 //
-//  gamemodeSelection.swift
+//  newGame.swift
 //  riskInSpace
 //
 //  Created by Tarun Avery on 19/07/2022.
@@ -7,11 +7,10 @@
 
 import UIKit
 
-class GamemodeSelectionViewController: UIViewController {
+class NewGameViewController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
 
     }
-
 }

@@ -7,9 +7,19 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		7A68E97C291B055300CC7875 /* Game.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A68E97B291B055300CC7875 /* Game.swift */; };
+		7A68E97F291B069000CC7875 /* Stages.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A68E97E291B069000CC7875 /* Stages.swift */; };
+		7A68E981291B119A00CC7875 /* AssignShipsController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A68E980291B119A00CC7875 /* AssignShipsController.swift */; };
+		7A68E983291B1BBD00CC7875 /* PlayerChoseActionController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A68E982291B1BBD00CC7875 /* PlayerChoseActionController.swift */; };
+		7A68E985291B206900CC7875 /* PlayerAttackingController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A68E984291B206900CC7875 /* PlayerAttackingController.swift */; };
+		7A68E988291B89D100CC7875 /* GameStageControllerProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A68E987291B89D100CC7875 /* GameStageControllerProtocol.swift */; };
+		7A80CBB3291BB05500B35E6F /* BattleViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A80CBB2291BB05500B35E6F /* BattleViewController.swift */; };
+		7A80CBB5291BB0E300B35E6F /* Planets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A80CBB4291BB0E300B35E6F /* Planets.swift */; };
+		7A80CBB8291BC1A000B35E6F /* BattleInteractionViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A80CBB7291BC1A000B35E6F /* BattleInteractionViewController.swift */; };
 		FA06FDB22889794A00A1D441 /* GameController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA06FDB12889794A00A1D441 /* GameController.swift */; };
 		FA06FDB42889A35F00A1D441 /* Events.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA06FDB32889A35F00A1D441 /* Events.swift */; };
-		FAA330E02886A2E700B2EA7C /* GamemodeSelectionViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAA330DF2886A2E700B2EA7C /* GamemodeSelectionViewController.swift */; };
+		FA557931291D70A80053FBAD /* PlayerMovingController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA557930291D70A80053FBAD /* PlayerMovingController.swift */; };
+		FAA330E02886A2E700B2EA7C /* GameModeSelectionViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAA330DF2886A2E700B2EA7C /* GameModeSelectionViewController.swift */; };
 		FAA330E22886A32E00B2EA7C /* NewGameViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAA330E12886A32E00B2EA7C /* NewGameViewController.swift */; };
 		FAA330E42886A34B00B2EA7C /* SinglePlayerViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAA330E32886A34B00B2EA7C /* SinglePlayerViewController.swift */; };
 		FAA330E62886A36F00B2EA7C /* PlanetsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAA330E52886A36F00B2EA7C /* PlanetsViewController.swift */; };
@@ -17,7 +27,6 @@
 		FAA3312A2887F03D00B2EA7C /* GameInteractionViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAA331292887F03D00B2EA7C /* GameInteractionViewController.swift */; };
 		FADB3FF328859C9400AFD2C7 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = FADB3FF228859C9400AFD2C7 /* AppDelegate.swift */; };
 		FADB3FF528859C9400AFD2C7 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = FADB3FF428859C9400AFD2C7 /* SceneDelegate.swift */; };
-		FADB3FF728859C9400AFD2C7 /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FADB3FF628859C9400AFD2C7 /* ViewController.swift */; };
 		FADB3FFA28859C9400AFD2C7 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = FADB3FF828859C9400AFD2C7 /* Main.storyboard */; };
 		FADB3FFC28859C9600AFD2C7 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = FADB3FFB28859C9600AFD2C7 /* Assets.xcassets */; };
 		FADB3FFF28859C9600AFD2C7 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = FADB3FFD28859C9600AFD2C7 /* LaunchScreen.storyboard */; };
@@ -44,9 +53,19 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		7A68E97B291B055300CC7875 /* Game.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Game.swift; sourceTree = "<group>"; };
+		7A68E97E291B069000CC7875 /* Stages.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Stages.swift; sourceTree = "<group>"; };
+		7A68E980291B119A00CC7875 /* AssignShipsController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AssignShipsController.swift; sourceTree = "<group>"; };
+		7A68E982291B1BBD00CC7875 /* PlayerChoseActionController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerChoseActionController.swift; sourceTree = "<group>"; };
+		7A68E984291B206900CC7875 /* PlayerAttackingController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerAttackingController.swift; sourceTree = "<group>"; };
+		7A68E987291B89D100CC7875 /* GameStageControllerProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameStageControllerProtocol.swift; sourceTree = "<group>"; };
+		7A80CBB2291BB05500B35E6F /* BattleViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BattleViewController.swift; sourceTree = "<group>"; };
+		7A80CBB4291BB0E300B35E6F /* Planets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Planets.swift; sourceTree = "<group>"; };
+		7A80CBB7291BC1A000B35E6F /* BattleInteractionViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BattleInteractionViewController.swift; sourceTree = "<group>"; };
 		FA06FDB12889794A00A1D441 /* GameController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameController.swift; sourceTree = "<group>"; };
 		FA06FDB32889A35F00A1D441 /* Events.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Events.swift; sourceTree = "<group>"; };
-		FAA330DF2886A2E700B2EA7C /* GamemodeSelectionViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GamemodeSelectionViewController.swift; sourceTree = "<group>"; };
+		FA557930291D70A80053FBAD /* PlayerMovingController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerMovingController.swift; sourceTree = "<group>"; };
+		FAA330DF2886A2E700B2EA7C /* GameModeSelectionViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameModeSelectionViewController.swift; sourceTree = "<group>"; };
 		FAA330E12886A32E00B2EA7C /* NewGameViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewGameViewController.swift; sourceTree = "<group>"; };
 		FAA330E32886A34B00B2EA7C /* SinglePlayerViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SinglePlayerViewController.swift; sourceTree = "<group>"; };
 		FAA330E52886A36F00B2EA7C /* PlanetsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlanetsViewController.swift; sourceTree = "<group>"; };
@@ -55,7 +74,6 @@
 		FADB3FEF28859C9400AFD2C7 /* riskInSpace.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = riskInSpace.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		FADB3FF228859C9400AFD2C7 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		FADB3FF428859C9400AFD2C7 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
-		FADB3FF628859C9400AFD2C7 /* ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewController.swift; sourceTree = "<group>"; };
 		FADB3FF928859C9400AFD2C7 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
 		FADB3FFB28859C9600AFD2C7 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		FADB3FFE28859C9600AFD2C7 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
@@ -92,6 +110,88 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		7A68E978291B02CD00CC7875 /* game */ = {
+			isa = PBXGroup;
+			children = (
+				FADB3FF828859C9400AFD2C7 /* Main.storyboard */,
+				7A68E986291B89B800CC7875 /* controllers */,
+				7A68E97D291B066A00CC7875 /* model */,
+				7A68E97A291B032300CC7875 /* views */,
+			);
+			path = game;
+			sourceTree = "<group>";
+		};
+		7A68E979291B02EC00CC7875 /* mainMenu */ = {
+			isa = PBXGroup;
+			children = (
+				FADB3FFD28859C9600AFD2C7 /* LaunchScreen.storyboard */,
+				FAA330E12886A32E00B2EA7C /* NewGameViewController.swift */,
+				FAA330DF2886A2E700B2EA7C /* GameModeSelectionViewController.swift */,
+				FAA330E32886A34B00B2EA7C /* SinglePlayerViewController.swift */,
+			);
+			path = mainMenu;
+			sourceTree = "<group>";
+		};
+		7A68E97A291B032300CC7875 /* views */ = {
+			isa = PBXGroup;
+			children = (
+				FAA331272887EF7E00B2EA7C /* ParentViewController.swift */,
+				7A80CBBB291BC1C800B35E6F /* board */,
+				7A80CBB6291BC18A00B35E6F /* battle */,
+			);
+			path = views;
+			sourceTree = "<group>";
+		};
+		7A68E97D291B066A00CC7875 /* model */ = {
+			isa = PBXGroup;
+			children = (
+				FA06FDB32889A35F00A1D441 /* Events.swift */,
+				7A68E97B291B055300CC7875 /* Game.swift */,
+				7A68E97E291B069000CC7875 /* Stages.swift */,
+				7A80CBB4291BB0E300B35E6F /* Planets.swift */,
+			);
+			path = model;
+			sourceTree = "<group>";
+		};
+		7A68E986291B89B800CC7875 /* controllers */ = {
+			isa = PBXGroup;
+			children = (
+				7A68E989291B8AA800CC7875 /* gameStages */,
+				FA06FDB12889794A00A1D441 /* GameController.swift */,
+				7A68E987291B89D100CC7875 /* GameStageControllerProtocol.swift */,
+			);
+			path = controllers;
+			sourceTree = "<group>";
+		};
+		7A68E989291B8AA800CC7875 /* gameStages */ = {
+			isa = PBXGroup;
+			children = (
+				7A68E980291B119A00CC7875 /* AssignShipsController.swift */,
+				7A68E982291B1BBD00CC7875 /* PlayerChoseActionController.swift */,
+				7A68E984291B206900CC7875 /* PlayerAttackingController.swift */,
+				FA557930291D70A80053FBAD /* PlayerMovingController.swift */,
+			);
+			path = gameStages;
+			sourceTree = "<group>";
+		};
+		7A80CBB6291BC18A00B35E6F /* battle */ = {
+			isa = PBXGroup;
+			children = (
+				7A80CBB7291BC1A000B35E6F /* BattleInteractionViewController.swift */,
+				7A80CBB2291BB05500B35E6F /* BattleViewController.swift */,
+			);
+			path = battle;
+			sourceTree = "<group>";
+		};
+		7A80CBBB291BC1C800B35E6F /* board */ = {
+			isa = PBXGroup;
+			children = (
+				FAA331292887F03D00B2EA7C /* GameInteractionViewController.swift */,
+				FAA330E52886A36F00B2EA7C /* PlanetsViewController.swift */,
+			);
+			path = board;
+			sourceTree = "<group>";
+		};
 		FADB3FE628859C9400AFD2C7 = {
 			isa = PBXGroup;
 			children = (
@@ -115,21 +215,12 @@
 		FADB3FF128859C9400AFD2C7 /* riskInSpace */ = {
 			isa = PBXGroup;
 			children = (
-				FADB3FFD28859C9600AFD2C7 /* LaunchScreen.storyboard */,
-				FADB3FF828859C9400AFD2C7 /* Main.storyboard */,
+				7A68E979291B02EC00CC7875 /* mainMenu */,
+				7A68E978291B02CD00CC7875 /* game */,
 				FADB3FFB28859C9600AFD2C7 /* Assets.xcassets */,
 				FADB400028859C9600AFD2C7 /* Info.plist */,
 				FADB3FF228859C9400AFD2C7 /* AppDelegate.swift */,
 				FADB3FF428859C9400AFD2C7 /* SceneDelegate.swift */,
-				FADB3FF628859C9400AFD2C7 /* ViewController.swift */,
-				FAA330E12886A32E00B2EA7C /* NewGameViewController.swift */,
-				FAA330DF2886A2E700B2EA7C /* GamemodeSelectionViewController.swift */,
-				FAA330E32886A34B00B2EA7C /* SinglePlayerViewController.swift */,
-				FAA330E52886A36F00B2EA7C /* PlanetsViewController.swift */,
-				FAA331272887EF7E00B2EA7C /* ParentViewController.swift */,
-				FAA331292887F03D00B2EA7C /* GameInteractionViewController.swift */,
-				FA06FDB12889794A00A1D441 /* GameController.swift */,
-				FA06FDB32889A35F00A1D441 /* Events.swift */,
 			);
 			path = riskInSpace;
 			sourceTree = "<group>";
@@ -287,12 +378,21 @@
 				FAA3312A2887F03D00B2EA7C /* GameInteractionViewController.swift in Sources */,
 				FA06FDB22889794A00A1D441 /* GameController.swift in Sources */,
 				FAA331282887EF7E00B2EA7C /* ParentViewController.swift in Sources */,
-				FADB3FF728859C9400AFD2C7 /* ViewController.swift in Sources */,
+				7A68E97C291B055300CC7875 /* Game.swift in Sources */,
 				FADB3FF328859C9400AFD2C7 /* AppDelegate.swift in Sources */,
 				FAA330E42886A34B00B2EA7C /* SinglePlayerViewController.swift in Sources */,
 				FADB3FF528859C9400AFD2C7 /* SceneDelegate.swift in Sources */,
-				FAA330E02886A2E700B2EA7C /* GamemodeSelectionViewController.swift in Sources */,
+				7A80CBB3291BB05500B35E6F /* BattleViewController.swift in Sources */,
+				7A68E983291B1BBD00CC7875 /* PlayerChoseActionController.swift in Sources */,
+				FAA330E02886A2E700B2EA7C /* GameModeSelectionViewController.swift in Sources */,
+				7A68E981291B119A00CC7875 /* AssignShipsController.swift in Sources */,
+				7A68E97F291B069000CC7875 /* Stages.swift in Sources */,
+				7A68E985291B206900CC7875 /* PlayerAttackingController.swift in Sources */,
+				7A80CBB8291BC1A000B35E6F /* BattleInteractionViewController.swift in Sources */,
+				FA557931291D70A80053FBAD /* PlayerMovingController.swift in Sources */,
 				FAA330E22886A32E00B2EA7C /* NewGameViewController.swift in Sources */,
+				7A68E988291B89D100CC7875 /* GameStageControllerProtocol.swift in Sources */,
+				7A80CBB5291BB0E300B35E6F /* Planets.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
