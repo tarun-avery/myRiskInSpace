@@ -1,16 +1,28 @@
-//
-//  Stages.swift
-//  riskInSpace
-//
-//  Created by Tarun Avery on 08/11/2022.
-//
+enum GameStage: String, Codable {
+  case claiming
+  case setupDeploy
+  case setupNeutral
+  case reinforcing
+  case attacking
+  case defending
+  case occupying
+  case forcedTrade
+  case bonusDeploy
+  case fortifying
+  case finished
+}
 
-import Foundation
+struct Attack: Codable, Equatable {
+  let from: Int
+  let to: Int
+  let dice: Int
+}
 
-enum GameStage {
-    case gameLoading
-    case playerAssigningShips
-    case playerChooseAction
-    case playerStartedBattle
-    case playerMoving
+struct BattleResult: Codable, Equatable {
+  let attack: Attack
+  let attackRolls: [Int]
+  let defenceRolls: [Int]
+  let attackerLosses: Int
+  let defenderLosses: Int
+  let captured: Bool
 }
